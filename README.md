@@ -38,29 +38,3 @@ Have ideas, suggestions, or feedback? Reach out anytime at **90secfocus@proton.m
 
 ---
 
-## Türkçe
-
-**90 saniyede zihnini çalışmaya kilitle.**
-
-### Neden Yaptık?
-
-İnternette her gün çok fazla içeriğe ve uyarana maruz kaldığımız için artık bir şeylere odaklanmakta ve başlamakta oldukça zorlanıyoruz. Bu amaçla yaptığım araştırmalarda birkaç bilimsel odaklanma yönteminin gerçekten faydalı olduğunu gördüm ve bunları **90secfocus** içinde 90 saniyelik tek bir geçiş protokolünde birleştirdim.
-
-İlk başta bu uygulamayı tamamen kendim için geliştirdim; sonra herkesin faydalanması gerektiğini düşündüm.
-
-> **Bu app her zaman ücretsiz olacak ve asla reklam barındırmayacak.**
-
-### Ne İşe Yarar?
-
-**90secfocus** bir Pomodoro sayacı veya görev panosu değildir; masaya oturduğun an ile asıl işe başladığın an arasındaki **90 saniyelik geçiş köprüsüdür**:
-
-1. **Fizyolojik İç Çekiş (`00:00 – 00:30`)** — Burundan çift nefes ve ağızdan uzun verişle sinir sistemini sakin bir uyanıklık haline çeker.
-2. **Görsel Sabitleme ve Akustik Sürüklenme (`00:30 – 01:15`)** — Merkezdeki tek bir noktaya 45 saniye boyunca odaklanma ve tarayıcıda anlık sentezlenen binaural/gürültü maskeleme.
-3. **Mikro Taahhüt (`01:15 – 01:30`)** — Masada yapacağın tek bir net eylemi yazıp kilitlersin.
-
-* **25 Dakikalık Soğuma Kilidi:** Ritüeli erteleme döngüsüne çevirmeyi engeller (bölünme durumunda acil sıfırlama seçeneği bulunur).
-* **5 Prosedürel Ses Ortamı:** Harici ses dosyası olmadan Web Audio API ile canlı üretilen 5 telifsiz ses profili ve üzerine gelince önizleme.
-* **Sıfır Sunucu & Tam Gizlilik:** Hesap yok, takip yok; tüm veriler yalnızca kendi tarayıcında saklanır.
-* **PWA Desteği:** iOS ve Android’e uygulama gibi eklenebilir, çevrimdışı çalışır.
-
-Fikir ve önerileriniz için: **90secfocus@proton.me**
