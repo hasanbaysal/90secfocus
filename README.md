@@ -2,7 +2,7 @@
 
 **Lock your mind into work in 90 seconds.**
 
-Live: [90secfocus.hasan-baysall.workers.dev](https://90secfocus.hasan-baysall.workers.dev) • [Türkçe Açıklama](#türkçe)
+Live: [90secfocus.hasan-baysall.workers.dev](https://90secfocus.hasan-baysall.workers.dev)
 
 ---
 
