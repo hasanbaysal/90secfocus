@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0A0C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="90secfocus" />
+  <meta name="description" content="90secfocus: Erteleme direncini kıran 90 saniyelik fizyolojik nefes, görsel sabitleme ve mikro taahhüt protokolü." />
+  <title>90secfocus — 90 Saniyelik Odak Başlangıç Protokolü</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/img/icon.svg" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-state="IDLE">
+  <div class="progress-track" id="progressTrack" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <button
+    type="button"
+    id="abortBtn"
+    class="abort-btn"
+    data-i18n-aria="abortAria"
+    aria-label="Ritüeli iptal et"
+    hidden
+  >
+    <span data-i18n="abortLabel">İptal</span>
+    <kbd>ESC</kbd>
+  </button>
+
+  <main id="viewIdle" class="view view-idle" aria-label="90secfocus">
+    <section class="hero-section">
+      <header class="top-bar">
+        <div class="brand" aria-label="90secfocus">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">90secfocus</span>
+        </div>
+
+        <div class="header-controls">
+          <a
+            id="githubHeaderLink"
+            class="icon-btn"
+            href="https://github.com/hasanbaysal/90secfocus"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n-aria="githubBtnAria"
+            data-i18n-title="githubBtnTitle"
+            aria-label="GitHub kaynak kodunu görüntüle"
+            title="GitHub kaynak kodu"
+          >
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            id="pwaHeaderBtn"
+            class="icon-btn"
+            data-i18n-aria="pwaBtnAria"
+            data-i18n-title="pwaBtnTitle"
+            aria-label="Ana ekrana uygulama olarak ekle (PWA)"
+            title="Uygulama olarak ekle (PWA)"
+          >
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="2" width="14" height="20" rx="2.5" ry="2.5"></rect>
+              <path d="M12 8v6"></path>
+              <path d="M9.5 11.5 12 14l2.5-2.5"></path>
+              <line x1="10" y1="18" x2="14" y2="18"></line>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="soundToggleBtn"
+            class="icon-btn"
+            aria-pressed="true"
+            aria-label="Sesi kapat"
+            data-i18n-title="soundToggleTitle"
+            title="Sesi aç / kapat"
+          >
+            <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="langToggleBtn"
+            class="lang-btn"
+            data-i18n-aria="langSwitchAria"
+            data-i18n-title="langSwitchTitle"
+            aria-label="Dili İngilizce yap"
+            title="Switch to English"
+          >
+            <span class="lang-opt" data-lang-opt="tr">TR</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-opt" data-lang-opt="en">EN</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="hero-content">
+        <p class="protocol-tag" data-i18n="protocolTag">90-SANİYELİK ODAK PROTOKOLÜ</p>
+        <h1 class="hero-title" data-i18n="heroTitle">90 Saniyede Zihnini Çalışmaya Kilitle.</h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
+          Erteleme direncini kıran; fizyolojik nefes, görsel sabitleme ve mikro taahhüt protokolü.
+        </p>
+
+        <div class="hero-action">
+          <button type="button" id="startBtn" class="btn-primary">
+            <span class="btn-primary-dot" aria-hidden="true"></span>
+            <span data-i18n="startBtnText">Ritüeli Başlat</span>
+            <span class="btn-duration">(01:30)</span>
+          </button>
+
+          <div
+            id="soundProfilePicker"
+            class="sound-pills"
+            role="radiogroup"
+            data-i18n-aria="soundProfileLabel"
+            aria-label="Ses ortamı seçimi"
+          >
+            <button type="button" class="sound-pill is-active" role="radio" aria-checked="true" data-profile="deep_focus">
+              <span class="pill-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span data-i18n="profile_deep_focus">40Hz Derin Odak</span>
+            </button>
+            <button type="button" class="sound-pill" role="radio" aria-checked="false" data-profile="ambient_pad">
+              <span class="pill-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span data-i18n="profile_ambient_pad">Ambient Pad</span>
+            </button>
+            <button type="button" class="sound-pill" role="radio" aria-checked="false" data-profile="night_rain">
+              <span class="pill-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span data-i18n="profile_night_rain">Yağmur / Gece</span>
+            </button>
+            <button type="button" class="sound-pill" role="radio" aria-checked="false" data-profile="alpha_wind">
+              <span class="pill-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span data-i18n="profile_alpha_wind">Alfa + Rüzgar</span>
+            </button>
+            <button type="button" class="sound-pill" role="radio" aria-checked="false" data-profile="fireplace_beta">
+              <span class="pill-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span data-i18n="profile_fireplace_beta">Şömine + Beta</span>
+            </button>
+          </div>
+
+          <p class="hero-hint">
+            <span class="desktop-shortcut-hint">
+              <span data-i18n="shortcutPrefix">Başlatmak için</span>
+              <kbd>Space</kbd>
+              <span data-i18n="shortcutOr">veya</span>
+              <kbd>Enter</kbd>
+            </span>
+            <span class="hint-sep desktop-shortcut-hint" aria-hidden="true">•</span>
+            <span id="audioHintText">Brown Noise + 40 Hz Gama Binaural • Derin odak (Kulaklık önerilir)</span>
+          </p>
+        </div>
+
+        <p id="historySummary" class="history-summary" hidden></p>
+      </div>
+
+      <a href="#methodology" class="scroll-cue" data-i18n-aria="scrollCueAria" aria-label="Nasıl çalışır bölümüne kaydır">
+        <span data-i18n="scrollCue">Neden 90 Saniye?</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </section>
+
+    <section id="methodology" class="methodology-section" aria-labelledby="methodologyTitle">
+      <div class="container">
+        <span class="section-eyebrow" data-i18n="methodEyebrow">BİLİMSEL METODOLOJİ</span>
+        <h2 id="methodologyTitle" class="section-title" data-i18n="methodTitle">Neden 90 Saniye?</h2>
+
+        <p class="lead-copy" data-i18n="methodLead">
+          Çalışmaya başlamak zor değildir; zor olan, beynin dağılmış dikkatini mevcut bağlamdan koparıp tek bir noktaya getirmektir. Bilimsel literatürde "Attention Residue" (Dikkat Kalıntısı) olarak bilinen bu durum, masaya oturduğunuz ilk dakikalarda zihninizin hala önceki uyaranlarda kalmasına neden olur.
+        </p>
+
+        <p class="body-copy" data-i18n="methodBody">
+          Bu protokol, bir oyun veya zamanlayıcı değildir. Zihninizi çalışma moduna geçiren 3 aşamalı biyolojik bir anahtardır:
+        </p>
+
+        <ol class="steps-list">
+          <li class="step-card">
+            <div class="step-meta">
+              <span class="step-index">01</span>
+              <span class="step-time">00:00 – 00:30</span>
+            </div>
+            <h3 class="step-heading" data-i18n="step1Title">Fizyolojik İç Çekiş (00:00 – 00:30)</h3>
+            <p class="step-desc" data-i18n="step1Desc">
+              Burundan arka arkaya alınan çift nefes ve ağızdan yapılan uzun veriş, akciğerlerdeki alveolleri açarak kandaki karbondioksit dengesini düzenler ve kalp atış hızını yavaşlatır. Otonom sinir sistemini stres veya uyuşukluk halinden çıkarıp sakin bir uyanıklık seviyesine çeker.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-meta">
+              <span class="step-index">02</span>
+              <span class="step-time">00:30 – 01:15</span>
+            </div>
+            <h3 class="step-heading" data-i18n="step2Title">Görsel Sabitleme ve 40 Hz Akustik Sürüklenme (00:30 – 01:15)</h3>
+            <p class="step-desc" data-i18n="step2Desc">
+              Bilişsel odaklanma, görsel odaklanmayı takip eder. Ekrandaki tek bir noktaya göz kırpmayı azaltarak 45 saniye boyunca bakmak, beyinde dikkat ve uyanıklıktan sorumlu norepinefrin salınımını tetikler. Arka plandaki 40 Hz (Gama) frekansı ve kahverengi gürültü dış uyaranları maskeler.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-meta">
+              <span class="step-index">03</span>
+              <span class="step-time">01:15 – 01:30</span>
+            </div>
+            <h3 class="step-heading" data-i18n="step3Title">Mikro Taahhüt (01:15 – 01:30)</h3>
+            <p class="step-desc" data-i18n="step3Desc">
+              Belirsizlik ertelemenin en büyük yakıtıdır. Yapacağınız tek bir eylemi net bir cümleyle yazmak, beynin yürütücü işlevlerini (prefrontal korteks) aktive eder ve karar yorgunluğunu ortadan kaldırır.
+            </p>
+          </li>
+        </ol>
+
+        <blockquote class="protocol-rule">
+          <strong data-i18n="ruleStrong">Kural Basittir:</strong>
+          <span data-i18n="ruleText">Ritüeli tamamla, hedefine kilitlen ve 90 saniye bittiği an çalışmaya başla. Üst üste tekrarlama; ritüel bir kaçış değil, başlangıç çizgisidir.</span>
+        </blockquote>
+
+        <div id="pwaSection" class="info-block pwa-card">
+          <div class="info-block-head">
+            <span class="section-eyebrow" data-i18n="pwaEyebrow">UYGULAMA OLARAK EKLE (PWA)</span>
+            <span id="pwaInstalledBadge" class="installed-badge" data-i18n="pwaInstalledBadge" hidden>Uygulama olarak yüklü</span>
+          </div>
+          <h3 class="info-title" data-i18n="pwaTitle">Telefonuna Uygulama Gibi Ekle</h3>
+          <p class="info-desc" data-i18n="pwaExplainer">
+            PWA nedir? App Store veya Google Play’den indirme yapmadan bu sayfayı telefonunun ana ekranına gerçek bir uygulama gibi eklemeni sağlar. Tam ekran açılır, depolama alanı kaplamaz ve çevrimdışı çalışır.
+          </p>
+          <div class="pwa-actions">
+            <button type="button" id="pwaIosBtn" class="btn-outline-pill">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"></path>
+              </svg>
+              <span data-i18n="pwaBtnIos">iOS (iPhone / iPad) İçin Ekle</span>
+            </button>
+
+            <button type="button" id="pwaAndroidBtn" class="btn-outline-pill">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <path d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.15-.54.4.4 0 0 0-.54.15l-1.87 3.23a11.4 11.4 0 0 0-9.76 0L5.25 5.91a.4.4 0 0 0-.54-.15.4.4 0 0 0-.15.54L6.4 9.48A10.7 10.7 0 0 0 1 18h22a10.7 10.7 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"></path>
+              </svg>
+              <span data-i18n="pwaBtnAndroid">Android İçin Ekle</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="storySection" class="info-block story-block">
+          <span class="section-eyebrow" data-i18n="storyEyebrow">HİKAYE</span>
+          <h3 class="info-title" data-i18n="storyTitle">Neden 90secfocus?</h3>
+          <p class="info-desc" data-i18n="storyBody">
+            İnternette her gün çok fazla içeriğe maruz kaldığımız için artık bir şeylere odaklanmakta ve başlamakta oldukça zorlanıyoruz. Bu amaçla ufak birkaç araştırma yaptım; birkaç odaklanma yönteminin gerçekten faydalı olduğunu gördüm ve bunları 90secfocus içinde birleştirmeyi düşündüm. İlk başta bu uygulamayı kendim için yaptım, sonra herkesin faydalanması gerektiğini düşündüm.
+          </p>
+
+          <p class="story-promise" data-i18n="storyPromise">
+            “Bu app her zaman ücretsiz olacak ve asla reklam barındırmayacak.”
+          </p>
+
+          <p class="story-contact-text" data-i18n="storyContactText">
+            Uygulama ile ilgili fikir, öneri veya geri bildirimlerini doğrudan iletebilirsin:
+          </p>
+
+          <div class="community-links">
+            <a class="btn-outline-pill" href="mailto:90secfocus@proton.me">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>90secfocus@proton.me</span>
+            </a>
+
+            <a
+              id="githubStoryLink"
+              class="btn-outline-pill"
+              href="https://github.com/hasanbaysal/90secfocus"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
+              </svg>
+              <span data-i18n="githubLinkLabel">GitHub Kaynak Kodu</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="viewBreath" class="view view-zen" aria-label="Step 1: Physiological Breath" hidden>
+    <div class="zen-stage">
+      <div class="breath-visual" aria-hidden="true">
+        <div class="breath-halo" id="breathHalo"></div>
+        <div class="breath-ring" id="breathRing"></div>
+        <div class="breath-core" id="breathCore"></div>
+      </div>
+
+      <p id="breathInstruction" class="zen-instruction" aria-live="polite" data-i18n="breathInhale1">
+        Burundan derin nefes al
+      </p>
+
+      <div class="cycle-dots" id="cycleDots" aria-hidden="true">
+        <span class="cycle-dot is-active"></span>
+        <span class="cycle-dot"></span>
+        <span class="cycle-dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="viewGaze" class="view view-zen" aria-label="Step 2: Visual Fixation" hidden>
+    <div class="zen-stage gaze-stage">
+      <div class="gaze-anchor" aria-hidden="true">
+        <div class="gaze-dot" id="gazeDot"></div>
+      </div>
+
+      <p id="gazeInstruction" class="zen-instruction gaze-instruction" aria-live="polite" data-i18n="gazeInstruction">
+        Gözlerini ayırmadan sadece merkezdeki noktaya bak
+      </p>
+    </div>
+  </section>
+
+  <section id="viewCommit" class="view view-zen view-commit" aria-label="Step 3: Micro-Commitment" hidden>
+    <form id="commitForm" class="commit-stage" autocomplete="off">
+      <label for="taskInput" class="commit-prompt" data-i18n="commitPrompt">
+        Şu an masada yapacağın tek şey ne?
+      </label>
+
+      <div class="commit-input-wrap">
+        <input
+          type="text"
+          id="taskInput"
+          class="commit-input"
+          data-i18n-placeholder="commitPlaceholder"
+          placeholder="Örn: IELTS Reading 1. pasajı çöz, Backend auth servisini yaz..."
+          maxlength="140"
+          enterkeyhint="done"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <div class="commit-timer-line" aria-hidden="true">
+          <div class="commit-timer-fill" id="commitTimerFill"></div>
+        </div>
+      </div>
+
+      <div class="commit-actions">
+        <button type="submit" id="commitSubmitBtn" class="btn-commit">
+          <span data-i18n="commitBtn">Kilitle ve Başla</span>
+          <kbd>Enter</kbd>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section id="viewCooldown" class="view view-cooldown" aria-label="Active Target & Cooldown" hidden>
+    <div class="cooldown-hero">
+      <header class="top-bar">
+        <div class="brand" aria-label="90secfocus">
+          <span class="brand-dot is-locked" aria-hidden="true"></span>
+          <span class="brand-name">90secfocus</span>
+        </div>
+
+        <div class="header-controls">
+          <span class="status-pill" data-i18n="statusActive">OTURUM AKTİF</span>
+          <button
+            type="button"
+            id="cooldownLangToggleBtn"
+            class="lang-btn"
+            data-i18n-aria="langSwitchAria"
+            data-i18n-title="langSwitchTitle"
+            aria-label="Dili İngilizce yap"
+            title="Switch to English"
+          >
+            <span class="lang-opt" data-lang-opt="tr">TR</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-opt" data-lang-opt="en">EN</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="cooldown-content">
+        <div class="target-card">
+          <span class="target-label" data-i18n="activeTargetLabel">AKTİF HEDEF</span>
+          <h1 id="activeTaskDisplay" class="target-task"></h1>
+        </div>
+
+        <p class="cooldown-message" aria-live="polite">
+          <span data-i18n="cooldownMsgPrefix">Zihnin şu an hazır. Ritüeli tekrarlamak yerine belirlediğin göreve odaklan. Yeni oturum için kalan süre:</span>
+          <strong id="cooldownTimeInline" class="mono-time">25:00</strong>
+        </p>
+
+        <div class="cooldown-controls">
+          <button type="button" class="btn-locked" disabled aria-disabled="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span data-i18n="btnLockedText">Ritüel Kilitli</span>
+            <span id="cooldownTimeButton" class="mono-time">25:00</span>
+          </button>
+
+          <p id="cooldownStats" class="cooldown-stats"></p>
+
+          <div class="reset-zone">
+            <button type="button" id="resetLinkBtn" class="reset-link" data-i18n="resetLinkText">
+              Oturumum bölündü, kilidi sıfırla
+            </button>
+
+            <div id="resetConfirmBox" class="reset-confirm" role="alertdialog" aria-labelledby="resetConfirmText" hidden>
+              <p id="resetConfirmText" data-i18n="resetConfirmText">
+                Oturumun gerçekten bölündü mü? Kilit sıfırlandığında yeni bir 90 saniyelik ritüel başlatabilirsin.
+              </p>
+              <div class="reset-confirm-actions">
+                <button type="button" id="resetCancelBtn" class="btn-ghost" data-i18n="resetCancelBtn">Vazgeç</button>
+                <button type="button" id="resetConfirmBtn" class="btn-danger-subtle" data-i18n="resetConfirmBtn">Kilidi Sıfırla</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cooldown-footer">
+        <p data-i18n="cooldownFooter">Alarm çalmaz. Görevine dön.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="pwaModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="pwaModalTitle" class="modal-title" data-i18n="pwaModalTitle">Ana Ekrana Ekle (PWA)</h2>
+        <button
+          type="button"
+          id="pwaModalCloseBtn"
+          class="icon-btn modal-close-btn"
+          data-i18n-aria="pwaModalCloseAria"
+          aria-label="Kapat"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <p class="modal-explainer" data-i18n="pwaExplainer">
+        PWA nedir? App Store veya Google Play’den indirme yapmadan bu sayfayı telefonunun ana ekranına gerçek bir uygulama gibi eklemeni sağlar. Tam ekran açılır, depolama alanı kaplamaz ve çevrimdışı çalışır.
+      </p>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" id="pwaTabIos" class="modal-tab is-active" role="tab" aria-selected="true" data-pwa-tab="ios" data-i18n="pwaTabIos">iOS (Safari)</button>
+        <button type="button" id="pwaTabAndroid" class="modal-tab" role="tab" aria-selected="false" data-pwa-tab="android" data-i18n="pwaTabAndroid">Android</button>
+      </div>
+
+      <div id="pwaPanelIos" class="modal-panel" role="tabpanel">
+        <ol class="pwa-steps">
+          <li data-i18n="pwaIosStep1">Sayfayı Safari tarayıcısında aç ve alttaki Paylaş (↑) ikonuna dokun.</li>
+          <li data-i18n="pwaIosStep2">Menüyü aşağı kaydır ve “Ana Ekrana Ekle” seçeneğine dokun.</li>
+          <li data-i18n="pwaIosStep3">Sağ üstten “Ekle”ye dokun — 90secfocus artık tek dokunuşla yanında.</li>
+        </ol>
+      </div>
+
+      <div id="pwaPanelAndroid" class="modal-panel" role="tabpanel" hidden>
+        <button type="button" id="pwaNativeInstallBtn" class="btn-primary modal-install-btn" hidden>
+          <span data-i18n="pwaNativeInstallBtn">Şimdi Uygulamayı Yükle</span>
+        </button>
+
+        <ol class="pwa-steps">
+          <li data-i18n="pwaAndroidStep1">Chrome tarayıcısında sağ üstteki üç nokta (⋮) menüsüne dokun.</li>
+          <li data-i18n="pwaAndroidStep2">“Ana ekrana ekle” veya “Uygulamayı yükle” seçeneğine dokun.</li>
+          <li data-i18n="pwaAndroidStep3">Onayla — 90secfocus ana ekranında tam ekran uygulama olarak açılacaktır.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/storage.js" defer></script>
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
